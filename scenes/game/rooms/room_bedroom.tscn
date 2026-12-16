@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/room_base.gd" id="1_rb_gd"]
+[ext_resource type="Script" path="res://scripts/gameplay/interactive_hotspot.gd" id="2_ih_gd"]
+
+[node name="RoomBedroom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rb_gd")
+room_id = "bedroom"
+room_name_id = "Kamar Tidur Utama"
+room_name_en = "Master Bedroom"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.11, 0.1, 0.14, 1)
+
+[node name="DoorToFoyer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 100.0
+offset_top = 240.0
+offset_right = 260.0
+offset_bottom = 580.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "door_foyer_from_bedroom"
+interaction_type = 3
+target_room_path = "res://scenes/game/rooms/room_foyer.tscn"
+
+[node name="Placeholder" type="ColorRect" parent="DoorToFoyer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28, 0.21, 0.19, 1)
+
+[node name="Label" type="Label" parent="DoorToFoyer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Door]
+Foyer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OutplacedDoorHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 940.0
+offset_top = 200.0
+offset_right = 1120.0
+offset_bottom = 560.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "bedroom_outplaced_door"
+inspect_text_id = "Angin kencang dan dingin menerpa dari balik pintu—memperlihatkan sel penjara gelap! Margaret membantingnya hingga tertutup."
+inspect_text_en = "A heavy, freezing gust blows from behind the door—revealing a dark jail cell! Margaret slams it shut in panic."
+clue_id_to_unlock = "clue_outplaced_door"
+
+[node name="Placeholder" type="ColorRect" parent="OutplacedDoorHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16, 0.18, 0.25, 1)
+
+[node name="Label" type="Label" parent="OutplacedDoorHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Outplaced Door"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NecklaceHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 400.0
+offset_top = 480.0
+offset_right = 520.0
+offset_bottom = 570.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "bedroom_necklace"
+interaction_type = 1
+item_id_to_give = "grandma_necklace"
+
+[node name="Placeholder" type="ColorRect" parent="NecklaceHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.55, 0.45, 0.28, 1)
+
+[node name="Label" type="Label" parent="NecklaceHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Necklace"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiaryHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 550.0
+offset_top = 480.0
+offset_right = 680.0
+offset_bottom = 570.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "bedroom_diary"
+interaction_type = 1
+clue_id_to_unlock = "clue_grandma_diary"
+item_id_to_give = "grandma_diary"
+
+[node name="Placeholder" type="ColorRect" parent="DiaryHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.42, 0.26, 0.24, 1)
+
+[node name="Label" type="Label" parent="DiaryHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Grandma's Diary"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PinHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 710.0
+offset_top = 480.0
+offset_right = 830.0
+offset_bottom = 570.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "bedroom_pin"
+interaction_type = 1
+item_id_to_give = "sword_shield_pin"
+
+[node name="Placeholder" type="ColorRect" parent="PinHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.36, 0.42, 0.48, 1)
+
+[node name="Label" type="Label" parent="PinHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Sword Pin"
+horizontal_alignment = 1
+vertical_alignment = 1

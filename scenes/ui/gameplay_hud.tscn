@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/gameplay_hud.gd" id="1_hud_gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal_panel.tscn" id="2_jp_tscn"]
+
+[node name="GameplayHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud_gd")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PauseButton" type="Button" parent="Root/TopBar/HBoxContainer"]
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+text = "||"
+
+[node name="RoomNameLabel" type="Label" parent="Root/TopBar/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Room Name"
+vertical_alignment = 1
+
+[node name="EquippedPanel" type="PanelContainer" parent="Root/TopBar/HBoxContainer"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopBar/HBoxContainer/EquippedPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EquippedLabel" type="Label" parent="Root/TopBar/HBoxContainer/EquippedPanel/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Equipped: Item"
+
+[node name="UnequipButton" type="Button" parent="Root/TopBar/HBoxContainer/EquippedPanel/HBox"]
+layout_mode = 2
+text = "X"
+
+[node name="LanguageButton" type="Button" parent="Root/TopBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 44)
+layout_mode = 2
+text = "ID | en"
+
+[node name="SaveButton" type="Button" parent="Root/TopBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+text = "Save"
+
+[node name="JournalButton" type="Button" parent="Root/TopBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 44)
+layout_mode = 2
+text = "Journal"
+
+[node name="InventoryButton" type="Button" parent="Root/TopBar/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(116, 44)
+layout_mode = 2
+text = "Inventory"
+
+[node name="InventoryDrawer" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/InventoryDrawer"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/InventoryDrawer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/InventoryDrawer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DrawerCloseButton" type="Button" parent="Root/InventoryDrawer/MarginContainer/VBoxContainer/HeaderRow"]
+custom_minimum_size = Vector2(40, 36)
+layout_mode = 2
+text = "X"
+
+[node name="InventoryTitle" type="Label" parent="Root/InventoryDrawer/MarginContainer/VBoxContainer/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Inventory"
+horizontal_alignment = 2
+
+[node name="InventoryGrid" type="GridContainer" parent="Root/InventoryDrawer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="ToastPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -110.0
+offset_right = 340.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/ToastPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="ToastLabel" type="Label" parent="Root/ToastPanel/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Feedback message"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="InspectPopup" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Root/InspectPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root/InspectPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/InspectPopup/CenterContainer"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/InspectPopup/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Root/InspectPopup/CenterContainer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="InspectTitleLabel" type="Label" parent="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Item Name"
+horizontal_alignment = 1
+
+[node name="InspectDescLabel" type="Label" parent="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Item description."
+autowrap_mode = 3
+
+[node name="ButtonsRow" type="HBoxContainer" parent="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="InspectUseButton" type="Button" parent="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+text = "Use"
+
+[node name="InspectCloseButton" type="Button" parent="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox/ButtonsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+text = "Close"
+
+[node name="JournalPanel" parent="Root" instance=ExtResource("2_jp_tscn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Root/TopBar/HBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="Root/TopBar/HBoxContainer/EquippedPanel/HBox/UnequipButton" to="." method="_on_unequip_button_pressed"]
+[connection signal="pressed" from="Root/TopBar/HBoxContainer/LanguageButton" to="." method="_on_language_button_pressed"]
+[connection signal="pressed" from="Root/TopBar/HBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Root/TopBar/HBoxContainer/JournalButton" to="." method="_on_journal_button_pressed"]
+[connection signal="pressed" from="Root/TopBar/HBoxContainer/InventoryButton" to="." method="_on_inventory_button_pressed"]
+[connection signal="pressed" from="Root/InventoryDrawer/MarginContainer/VBoxContainer/HeaderRow/DrawerCloseButton" to="." method="_on_drawer_close_button_pressed"]
+[connection signal="pressed" from="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox/ButtonsRow/InspectUseButton" to="." method="_on_inspect_use_button_pressed"]
+[connection signal="pressed" from="Root/InspectPopup/CenterContainer/Panel/MarginContainer/VBox/ButtonsRow/InspectCloseButton" to="." method="_on_inspect_close_button_pressed"]

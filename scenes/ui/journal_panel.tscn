@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/journal_panel.gd" id="1_jp_gd"]
+
+[node name="JournalPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jp_gd")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BookPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(880, 520)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/BookPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/BookPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HeaderLabel" type="Label" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Jurnal Petunjuk"
+
+[node name="CloseButton" type="Button" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/HeaderRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+text = "X"
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="PagesRow" type="HBoxContainer" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="LeftPage" type="VBoxContainer" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow/LeftPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "No clues discovered yet."
+autowrap_mode = 3
+
+[node name="ClueList" type="ItemList" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow/LeftPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VSeparator" type="VSeparator" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow"]
+layout_mode = 2
+
+[node name="RightPage" type="VBoxContainer" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="ClueTitleLabel" type="Label" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow/RightPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Clue Title"
+autowrap_mode = 3
+
+[node name="ClueLocationLabel" type="Label" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow/RightPage"]
+unique_name_in_owner = true
+modulate = Color(0.78, 0.72, 0.62, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Location"
+
+[node name="ClueBodyLabel" type="Label" parent="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow/RightPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
+text = "Clue description..."
+autowrap_mode = 3
+
+[connection signal="pressed" from="CenterContainer/BookPanel/MarginContainer/VBoxContainer/HeaderRow/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="item_selected" from="CenterContainer/BookPanel/MarginContainer/VBoxContainer/PagesRow/LeftPage/ClueList" to="." method="_on_clue_list_item_selected"]

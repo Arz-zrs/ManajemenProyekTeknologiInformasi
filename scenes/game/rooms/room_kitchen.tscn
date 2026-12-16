@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/room_base.gd" id="1_rb_gd"]
+[ext_resource type="Script" path="res://scripts/gameplay/interactive_hotspot.gd" id="2_ih_gd"]
+
+[node name="RoomKitchen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rb_gd")
+room_id = "kitchen"
+room_name_id = "Dapur"
+room_name_en = "Kitchen"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.13, 0.13, 0.15, 1)
+
+[node name="DoorToFoyer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1040.0
+offset_top = 240.0
+offset_right = 1200.0
+offset_bottom = 580.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "door_foyer_from_kitchen"
+interaction_type = 3
+target_room_path = "res://scenes/game/rooms/room_foyer.tscn"
+
+[node name="Placeholder" type="ColorRect" parent="DoorToFoyer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28, 0.21, 0.19, 1)
+
+[node name="Label" type="Label" parent="DoorToFoyer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Door]
+Foyer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WineBottleHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 420.0
+offset_top = 380.0
+offset_right = 520.0
+offset_bottom = 500.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "kitchen_wine_bottle"
+interaction_type = 1
+item_id_to_give = "wine_bottle"
+
+[node name="Placeholder" type="ColorRect" parent="WineBottleHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45, 0.18, 0.22, 1)
+
+[node name="Label" type="Label" parent="WineBottleHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Wine Bottle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CounterHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 180.0
+offset_top = 460.0
+offset_right = 380.0
+offset_bottom = 600.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "kitchen_counter"
+inspect_text_id = "Meja dapur berdebu, namun panci dan cangkir teh nenek masih tertata rapi."
+inspect_text_en = "The kitchen counter is dusty, yet Grandmother's pots and teacups are still neatly arranged."
+
+[node name="Placeholder" type="ColorRect" parent="CounterHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.32, 0.28, 0.24, 1)
+
+[node name="Label" type="Label" parent="CounterHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Kitchen Counter"
+horizontal_alignment = 1
+vertical_alignment = 1

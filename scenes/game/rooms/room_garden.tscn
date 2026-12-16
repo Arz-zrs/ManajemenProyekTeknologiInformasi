@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/room_base.gd" id="1_rb_gd"]
+[ext_resource type="Script" path="res://scripts/gameplay/interactive_hotspot.gd" id="2_ih_gd"]
+
+[node name="RoomGarden" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rb_gd")
+room_id = "garden"
+room_name_id = "Taman Belakang"
+room_name_en = "Backyard Garden"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.12, 1)
+
+[node name="DoorToFoyer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 100.0
+offset_top = 240.0
+offset_right = 260.0
+offset_bottom = 580.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "door_foyer_from_garden"
+interaction_type = 3
+target_room_path = "res://scenes/game/rooms/room_foyer.tscn"
+
+[node name="Placeholder" type="ColorRect" parent="DoorToFoyer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28, 0.21, 0.19, 1)
+
+[node name="Label" type="Label" parent="DoorToFoyer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Door]
+Foyer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlanterHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 480.0
+offset_top = 440.0
+offset_right = 760.0
+offset_bottom = 590.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "garden_planter"
+inspect_text_id = "Tanaman mawar tua yang layu. Nenek dulu suka berkebun di sini setiap pagi."
+inspect_text_en = "Withered old rose bushes. Grandmother used to tend this garden every morning."
+
+[node name="Placeholder" type="ColorRect" parent="PlanterHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.22, 0.34, 0.24, 1)
+
+[node name="Label" type="Label" parent="PlanterHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rose Planter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BenchHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 860.0
+offset_top = 460.0
+offset_right = 1080.0
+offset_bottom = 580.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "garden_bench"
+inspect_text_id = "Bangku besi dingin di bawah kabut sore."
+inspect_text_en = "A cold iron bench resting beneath the evening mist."
+
+[node name="Placeholder" type="ColorRect" parent="BenchHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.27, 0.29, 0.32, 1)
+
+[node name="Label" type="Label" parent="BenchHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Iron Bench"
+horizontal_alignment = 1
+vertical_alignment = 1

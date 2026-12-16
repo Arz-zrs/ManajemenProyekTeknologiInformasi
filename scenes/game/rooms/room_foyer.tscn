@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/room_base.gd" id="1_rb_gd"]
+[ext_resource type="Script" path="res://scripts/gameplay/interactive_hotspot.gd" id="2_ih_gd"]
+
+[node name="RoomFoyer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rb_gd")
+room_id = "foyer"
+room_name_id = "Ruang Tamu Rumah Nenek"
+room_name_en = "Grandmother's Foyer"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.14, 0.11, 0.11, 1)
+
+[node name="DoorToKitchen" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 120.0
+offset_top = 240.0
+offset_right = 280.0
+offset_bottom = 580.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "door_kitchen"
+interaction_type = 3
+target_room_path = "res://scenes/game/rooms/room_kitchen.tscn"
+
+[node name="Placeholder" type="ColorRect" parent="DoorToKitchen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28, 0.21, 0.19, 1)
+
+[node name="Label" type="Label" parent="DoorToKitchen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Door]
+Kitchen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DoorToGarden" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 1000.0
+offset_top = 240.0
+offset_right = 1160.0
+offset_bottom = 580.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "door_garden"
+interaction_type = 3
+target_room_path = "res://scenes/game/rooms/room_garden.tscn"
+
+[node name="Placeholder" type="ColorRect" parent="DoorToGarden"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.24, 0.2, 1)
+
+[node name="Label" type="Label" parent="DoorToGarden"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Door]
+Garden"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DoorToBedroom" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 560.0
+offset_top = 180.0
+offset_right = 720.0
+offset_bottom = 500.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "door_bedroom"
+interaction_type = 3
+target_room_path = "res://scenes/game/rooms/room_bedroom.tscn"
+
+[node name="Placeholder" type="ColorRect" parent="DoorToBedroom"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.25, 0.2, 0.27, 1)
+
+[node name="Label" type="Label" parent="DoorToBedroom"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "[Door]
+Master Bedroom"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TelephoneHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 420.0
+offset_right = 490.0
+offset_bottom = 530.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "foyer_telephone"
+inspect_text_id = "Telepon rumah berdering lirih... Mama bercerita bahwa sebelum meninggal, nenek sering menyebut seorang Duke dan melarang siapa pun melihat kamar utama."
+inspect_text_en = "The house telephone hums... Mom recalls Grandmother used to talk about a Duke and forbade anyone from looking into the master bedroom."
+clue_id_to_unlock = "clue_mom_phone_call"
+
+[node name="Placeholder" type="ColorRect" parent="TelephoneHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.45, 0.34, 0.26, 1)
+
+[node name="Label" type="Label" parent="TelephoneHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Telephone"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardboardBoxHotspot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 780.0
+offset_top = 500.0
+offset_right = 940.0
+offset_bottom = 620.0
+script = ExtResource("2_ih_gd")
+hotspot_id = "foyer_eviction_box"
+inspect_text_id = "Kardus berisi sisa barang Margaret dari apartemen. Tulisan 'DIUSIR' masih terlihat jelas di sisinya."
+inspect_text_en = "A cardboard box holding what's left of Margaret's belongings. 'EVICTED' is still scrawled across its side."
+
+[node name="Placeholder" type="ColorRect" parent="CardboardBoxHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.42, 0.35, 0.24, 1)
+
+[node name="Label" type="Label" parent="CardboardBoxHotspot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Moving Box"
+horizontal_alignment = 1
+vertical_alignment = 1
