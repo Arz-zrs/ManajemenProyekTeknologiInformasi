@@ -63,9 +63,22 @@ func _show_continue_if_set() -> void:
 
 func _ready() -> void:
 	super._ready()
-	_show_level_select_if_set()
+	level_select_button.hide()
 	_show_continue_if_set()
 	animation_state_machine = $MenuAnimationTree.get("parameters/playback")
+	LocalizationManager.language_changed.connect(_refresh_localized_texts)
+	_refresh_localized_texts()
+
+
+func _refresh_localized_texts(_locale: String = "") -> void:
+	var subtitle := get_node_or_null(^"MenuContainer/SubTitleMargin/SubTitleContainer/SubTitleLabel")
+	if subtitle is Label:
+		subtitle.text = LocalizationManager.t("menu_subtitle")
+	new_game_button.text = LocalizationManager.t("menu_new_game")
+	continue_game_button.text = LocalizationManager.t("menu_continue")
+	options_button.text = LocalizationManager.t("menu_options")
+	credits_button.text = LocalizationManager.t("menu_credits")
+	exit_button.text = LocalizationManager.t("menu_exit")
 
 func _on_continue_game_button_pressed() -> void:
 	GameState.continue_game()

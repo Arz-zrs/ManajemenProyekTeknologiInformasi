@@ -10,9 +10,9 @@ config_version=5
 
 [application]
 
-config/name="Manpro"
+config/name="Hollow Vows"
 run/main_scene="res://scenes/opening/opening.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://assets/icons/icon.svg"
 
 [audio]
@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://dad1gfb4454ud"
 ProjectUISoundController="*uid://cc37235kj4384"
 SceneLoader="*uid://cpehcs7n5c62p"
 ProjectMusicController="*uid://r5t485lr3p7t"
+LocalizationManager="*res://scripts/autoload/localization_manager.gd"
 
 [clean_copy_examples]
 
@@ -49,7 +50,7 @@ locale/translations=PackedStringArray("res://addons/maaacks_game_template/base/t
 [maaacks_game_template]
 
 disable_install_wizard=true
-main_menu_scene_path="res://scenes/menus/main_menu/main_menu.tscn"
+main_menu_scene_path="res://scenes/menus/main_menu/main_menu_with_animations.tscn"
 game_scene_path="res://scenes/game/game.tscn"
 ending_scene_path="res://scenes/end_credits/end_credits.tscn"
 copy_path="res://"
@@ -83,3 +84,4 @@ plugins={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"

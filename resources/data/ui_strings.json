@@ -1,0 +1,46 @@
+{
+  "cw_title": {
+    "id": "PERINGATAN KONTEN",
+    "en": "CONTENT WARNING"
+  },
+  "cw_body": {
+    "id": "Hollow Vows mengangkat tema kekerasan dalam rumah tangga (KDRT) dan hubungan toksik secara metaforis melalui cerita dark fairy tale.\n\nGame ini tidak menampilkan kekerasan grafis atau eksploitatif, namun beberapa adegan dan dialog dapat memicu ketidaknyamanan bagi sebagian pemain. Anda dapat berhenti atau keluar kapan saja melalui menu jeda.",
+    "en": "Hollow Vows explores themes of domestic violence and toxic relationships metaphorically through a dark fairy tale narrative.\n\nNo graphic or exploitative violence is depicted, though some scenes and dialogues may be distressing for sensitive players. You may pause or exit at any time from the pause menu."
+  },
+  "cw_continue": {
+    "id": "Saya Mengerti & Lanjutkan",
+    "en": "I Understand & Continue"
+  },
+  "cw_quit": {
+    "id": "Keluar",
+    "en": "Quit"
+  },
+  "menu_subtitle": {
+    "id": "Chapter 1 — Kisah Misteri Dark Fairy Tale",
+    "en": "Chapter 1 — Dark Fairy Tale Mystery"
+  },
+  "menu_new_game": {
+    "id": "Main Baru",
+    "en": "New Game"
+  },
+  "menu_continue": {
+    "id": "Lanjutkan",
+    "en": "Continue"
+  },
+  "menu_options": {
+    "id": "Pengaturan",
+    "en": "Options"
+  },
+  "menu_credits": {
+    "id": "Kredit",
+    "en": "Credits"
+  },
+  "menu_exit": {
+    "id": "Keluar",
+    "en": "Exit"
+  },
+  "opt_language": {
+    "id": "Bahasa / Language",
+    "en": "Language / Bahasa"
+  }
+}
