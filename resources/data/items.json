@@ -1,0 +1,38 @@
+{
+  "grandma_necklace": {
+    "name_id": "Kalung Nenek",
+    "name_en": "Grandmother's Necklace",
+    "desc_id": "Kalung tua milik nenek yang ditemukan saat membereskan rumah. Terasa dingin saat disentuh.",
+    "desc_en": "An old necklace belonging to Grandmother, found while cleaning the house. It feels strangely cold.",
+    "icon_path": "",
+    "combinable_with": "",
+    "combination_result": ""
+  },
+  "grandma_diary": {
+    "name_id": "Buku Harian Nenek",
+    "name_en": "Grandmother's Diary",
+    "desc_id": "Buku harian penuh kisah fantasi tentang pedang, sihir, dan pintu di samping tempat tidur.",
+    "desc_en": "A diary filled with fantasy stories of swords, sorceries, and the door beside the bed.",
+    "icon_path": "",
+    "combinable_with": "",
+    "combination_result": ""
+  },
+  "sword_shield_pin": {
+    "name_id": "Pin Pedang & Perisai",
+    "name_en": "Sword & Shield Pin",
+    "desc_id": "Pin logam berbentuk pedang yang disilangkan di balik perisai. Lambangnya tampak familier dalam buku harian nenek.",
+    "desc_en": "A metal pin shaped like a sword held behind a shield. Its emblem matches the stories in Grandmother's diary.",
+    "icon_path": "",
+    "combinable_with": "",
+    "combination_result": ""
+  },
+  "wine_bottle": {
+    "name_id": "Botol Anggur",
+    "name_en": "Wine Bottle",
+    "desc_id": "Sebotol anggur merah untuk menenangkan pikiran yang kalut malam ini.",
+    "desc_en": "A bottle of red wine to numb a restless mind tonight.",
+    "icon_path": "",
+    "combinable_with": "",
+    "combination_result": ""
+  }
+}

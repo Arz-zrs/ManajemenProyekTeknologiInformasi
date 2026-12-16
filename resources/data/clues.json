@@ -1,0 +1,26 @@
+{
+  "clue_outplaced_door": {
+    "title_id": "Pintu Janggal di Kamar Utama",
+    "title_en": "Outplaced Door in Master Bedroom",
+    "body_id": "Ada sebuah pintu aneh tepat di samping tempat tidur kamar utama. Saat dibuka, angin dingin berhembus kencang dari sebuah sel penjara yang gelap.",
+    "body_en": "There is a strange door right beside the master bedroom's bed. Opening it unleashes a cold gust from a dark jail cell.",
+    "location_id": "Kamar Tidur Utama",
+    "location_en": "Master Bedroom"
+  },
+  "clue_grandma_diary": {
+    "title_id": "Catatan Portal di Buku Harian",
+    "title_en": "Portal Entry in Grandmother's Diary",
+    "body_id": "Buku harian nenek menyebut pintu di samping tempat tidur sebagai portal menuju dunia fantasi yang dipenuhi pedang dan sihir.",
+    "body_en": "Grandmother's diary describes the door beside the bed as a portal to a fantastical world filled with swords and sorceries.",
+    "location_id": "Barang Peninggalan Nenek",
+    "location_en": "Grandmother's Belongings"
+  },
+  "clue_mom_phone_call": {
+    "title_id": "Peringatan Mama tentang Nenek",
+    "title_en": "Mom's Warning About Grandmother",
+    "body_id": "Menurut Mama, sebelum meninggal nenek sering berbicara tentang seorang Duke dan monster-monster menyeramkan, serta melarang siapa pun melihat ke kamar utama.",
+    "body_en": "Mom says Grandmother used to talk about a Duke and creepy monsters before passing, and forbade anyone from looking into the master bedroom.",
+    "location_id": "Ruang Tamu (Telepon)",
+    "location_en": "Foyer (Telephone)"
+  }
+}
