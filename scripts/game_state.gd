@@ -45,10 +45,12 @@ static func get_or_create_state() -> GameState:
 static func save_game() -> void:
 	var gs := get_or_create_state()
 	gs.saved_unix_time = int(Time.get_unix_time_from_system())
-	if Engine.is_editor_hint() == false and Engine.get_main_loop() != null:
-		var loc := Engine.get_main_loop().root.get_node_or_null(^"LocalizationManager")
-		if loc != null:
-			gs.current_language = loc.current_locale
+	if not Engine.is_editor_hint():
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree != null:
+			var loc: Node = tree.root.get_node_or_null(^"LocalizationManager")
+			if loc != null:
+				gs.current_language = loc.current_locale
 	GlobalState.save()
 	gs.export_json_backup()
 
